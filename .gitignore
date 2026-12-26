@@ -1,0 +1,18 @@
+node_modules/
+.wrangler/
+.env
+.env.*
+.dev.vars*
+.DS_Store
+
+dist/
+test-results/
+playwright-report/
+
+# Per-installation settings and credentials
+wrangler.*.jsonc
+wrangler.*.json
+wrangler.toml
+wrangler.json
+parent-key.txt
+*.env

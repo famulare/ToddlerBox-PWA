@@ -1,0 +1,213 @@
+:root {
+  font:
+    600 clamp(14px, 2vw, 21px) system-ui,
+    sans-serif;
+  color: #403e34;
+  background: #faf5e9;
+}
+* {
+  box-sizing: border-box;
+}
+.child-shell {
+  touch-action: pan-x pan-y;
+}
+body {
+  margin: 0;
+  overscroll-behavior: none;
+}
+main {
+  height: 100vh;
+  height: 100dvh;
+}
+[hidden] {
+  display: none !important;
+}
+button {
+  font: inherit;
+  color: inherit;
+  background: #fffcf3;
+  border: 2px solid #c8c4ac;
+  border-radius: 0.65rem;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-user-select: none;
+  user-select: none;
+}
+button[aria-pressed="true"] {
+  outline: 3px solid #506e58;
+  outline-offset: -2px;
+  background: #dce4d1;
+}
+img {
+  display: block;
+  max-width: 100%;
+  pointer-events: none;
+}
+#sync-sign-in {
+  position: absolute;
+  top: var(--corner-top);
+  right: var(--corner-right);
+  padding: 0.5rem;
+  color: #355747;
+  background: #faf5e9;
+}
+#launcher {
+  display: grid;
+  place-items: center;
+}
+.launcher-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0,1fr));
+  width: min(88vw, 100dvh, 820px);
+  gap: clamp(8px, 2.2vmin, 22px);
+}
+.launcher-grid button {
+  min-width: 0;
+  padding: 0.6rem;
+}
+.launcher-grid img { aspect-ratio: 1; width: 100%; object-fit: contain; }
+.launcher-grid span {
+  display: block;
+  margin-top: 0.2rem;
+}
+.paint-app {
+  position: relative;
+  display: grid;
+  grid-template-columns: clamp(140px, 21vw, 230px) 1fr;
+  gap: 1vw;
+  grid-template-rows: minmax(0, 1fr);
+  height: 100%;
+}
+.paint-app aside {
+  align-self: center;
+  max-height: 100%;
+  overflow-y: auto;
+  display: grid;
+  gap: 0.65rem;
+  padding: 4px;
+}
+#tools,
+#sizes,
+#palette,
+#actions {
+  display: grid;
+  gap: 0.35rem;
+}
+#tools,
+#palette {
+  grid-template-columns: repeat(4, 1fr);
+}
+#sizes {
+  grid-template-columns: repeat(3, 1fr);
+}
+#tools button,
+#sizes button {
+  padding: 2px;
+}
+#tools img,
+#sizes img {
+  width: 100%;
+  height: clamp(25px, 5vh, 56px);
+  object-fit: contain;
+}
+#palette button {
+  height: clamp(29px, 5vh, 50px);
+}
+#palette button[aria-pressed="true"] {
+  box-shadow: inset 0 0 0 3px white;
+  outline-offset: 0;
+}
+#actions {
+  grid-template-columns: repeat(2, 1fr);
+}
+#actions button {
+  min-height: 40px;
+}
+#recall,
+#new {
+  grid-column: span 2;
+}
+#recall canvas {
+  display: block;
+  width: min(100%, 19vh);
+  height: auto;
+  margin: 2px auto;
+  background: white;
+  pointer-events: none;
+}
+#actions button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+#paper {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  min-height: 0;
+  container-type: size;
+}
+#canvas {
+  display: block;
+  width: min(100cqw, 133.3333cqh);
+  height: auto;
+  background: white;
+  box-shadow: 0 0 0 1px #c8c4ac;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+#parent-menu, #parent-hint {
+  left: max(8px, env(safe-area-inset-left));
+  right: auto;
+}
+#parent-menu {
+  touch-action: none;
+  -webkit-touch-callout: none;
+  font: 26px/1 system-ui;
+}
+#parent-hint {
+  position: fixed;
+  top: calc(var(--corner-top) + var(--corner-size) + 6px);
+  z-index: 2;
+  pointer-events: none;
+  background: #fffcf3;
+  border: 1px solid #c8c4ac;
+  border-radius: 8px;
+  padding: 8px 12px;
+}
+.recall-shade {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: #332d211f;
+  display: flex;
+}
+.choice-rail {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+}
+.choice-rail button { touch-action: pan-y; }
+.recall-rail {
+  background: #faf5e9;
+  padding: 0.65rem;
+  width: clamp(150px, 22vw, 240px);
+}
+.paint-gallery button {
+  display: block;
+  width: 100%;
+  margin-bottom: 0.5rem;
+}
+.paint-gallery img {
+  width: 100%;
+  aspect-ratio: 4/3;
+  object-fit: contain;
+}
+
+#activity {
+  position: relative;
+  padding: calc(var(--corner-top) + var(--corner-size)) max(.6rem, env(safe-area-inset-right))
+    max(.6rem, env(safe-area-inset-bottom)) max(.6rem, env(safe-area-inset-left));
+}
+#activity-root { width: 100%; height: 100%; min-height: 0; }

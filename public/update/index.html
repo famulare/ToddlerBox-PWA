@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Update ToddlerBox</title>
+<style>body{font:1.25rem system-ui;color:#35382f;background:#faf5e9;max-width:32rem;margin:15vh auto;padding:1rem}button{font:inherit;padding:.5rem 1rem}</style>
+<h1>Update ToddlerBox</h1>
+<p role="status">Getting the activities ready for offline play. Keep this page open.</p>
+<button hidden onclick="location.reload()">Try again</button>
+<script type="module">
+const status = document.querySelector('[role="status"]');
+try {
+  const registration = await navigator.serviceWorker.register("/sw.js", {updateViaCache:"none"});
+  await registration.update();
+  const worker = registration.installing || registration.waiting || registration.active;
+  if (!worker) throw Error();
+  await new Promise((resolve, reject) => {
+    function check() {
+      if (worker.state === "installed") worker.postMessage("skipWaiting");
+      if (worker.state === "activated") resolve();
+      if (worker.state === "redundant") reject(Error());
+    }
+    worker.addEventListener("statechange", check);
+    check();
+  });
+  const channel = new MessageChannel();
+  await new Promise((resolve, reject) => {
+    const timeout = setTimeout(reject, 5000);
+    channel.port1.onmessage = e => {
+      clearTimeout(timeout);
+      if (e.data === "__RELEASE__") resolve(); else reject(Error());
+    };
+    worker.postMessage("release", [channel.port2]);
+  });
+  location.replace("/");
+} catch {
+  status.textContent = "ToddlerBox couldn’t finish the update. Check your connection and try again.";
+  document.querySelector("button").hidden = false;
+}
+</script>
+</html>

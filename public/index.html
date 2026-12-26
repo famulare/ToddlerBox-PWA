@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en" class="child-shell">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#faf5e9" />
+    <link rel="stylesheet" href="/photos.css" />
+    <link rel="stylesheet" href="/music.css" />
+    <link rel="stylesheet" href="/typing.css" />
+    <link rel="stylesheet" href="/reading.css" />
+    <link rel="stylesheet" href="/math.css" />
+    <title>ToddlerBox</title>
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/icons/toddlerbox-180.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icons/toddlerbox-192.png" />
+    <link rel="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href="/corner-control.css" />
+  </head>
+  <body>
+    <main id="launcher">
+      <button type="button" id="parent-menu" class="home-control" aria-label="Parent menu" aria-describedby="parent-hint"><span aria-hidden="true">☰</span></button>
+      <span id="parent-hint" role="status" aria-live="polite" hidden>Hold for 3 seconds to access parent menu</span>
+      <a id="sync-sign-in" href="/api/sync-sign-in" hidden>Sign in to sync</a>
+      <div class="launcher-grid">
+        <button id="paint"><img src="/icons/paint.png" alt="" /><span>Paint</span></button>
+        <button id="photos"><img src="/icons/photos.png" alt="" /><span>Photos</span></button>
+        <button id="music"><img src="/icons/music.png" alt="" /><span>Music</span></button>
+        <button id="typing"><img src="/icons/typing.png" alt="" /><span>Typing</span></button>
+        <button id="reading"><img src="/icons/reading.png" alt="" /><span>Reading</span></button>
+        <button id="math"><img src="/icons/math.png" alt="" /><span>Math</span></button>
+      </div>
+    </main>
+    <main id="activity" hidden>
+      <button id="home" class="home-control" aria-label="Home">
+        <img src="/icons/home.png" alt="" />
+      </button>
+      <section id="activity-root"></section>
+    </main>
+    <script type="module" src="/shell.js"></script>
+  </body>
+</html>

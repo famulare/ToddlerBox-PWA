@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#faf5e9" />
+    <title>ToddlerBox · Parent</title>
+    <link rel="icon" href="/icons/toddlerbox-192.png" />
+    <link rel="stylesheet" href="/parent/style.css" />
+    <link rel="stylesheet" href="/corner-control.css" />
+  </head>
+  <body>
+    <header>
+      <button type="button" class="home-control" id="parent-home" aria-label="Home"><img src="/icons/home.png" alt="" /></button>
+      <h1>ToddlerBox <span>Parent</span></h1>
+      <button type="button" id="lock" hidden>Lock</button>
+    </header>
+    <main>
+      <p id="starting">Opening the parent page… If it stays here, <a href="/update/">update ToddlerBox</a>.</p>
+      <form id="unlock" hidden>
+        <h2>Parent access</h2>
+        <label for="key">Parent key</label>
+        <div class="row">
+          <input
+            id="key"
+            type="password"
+            autocomplete="current-password"
+            required
+          /><button>Unlock</button>
+        </div>
+      </form>
+      <p id="notice" role="status" aria-live="polite"></p>
+      <p id="sign-in" hidden><a href="/api/parent-sign-in">Sign in with Cloudflare</a></p>
+      <p id="device" hidden></p>
+      <div id="family" hidden>
+        <nav id="sections" aria-label="Parent sections">
+          <button data-panel="work" aria-pressed="true">Child’s work</button
+          ><button data-panel="photos">Photos</button
+          ><button data-panel="options">Activity settings</button>
+        </nav>
+        <section id="work">
+          <div class="heading">
+            <h2>Child’s work</h2>
+            <button type="button" id="refresh">Refresh</button>
+          </div>
+          <form id="exports">
+            <div class="row">
+              <label><input id="all" type="checkbox" /> Select all</label
+              ><button id="zip" disabled>Download selected as ZIP</button>
+            </div>
+            <div id="works" class="cards"></div>
+          </form>
+        </section>
+        <section id="photos" hidden>
+          <h2>Family photos</h2>
+          <p>
+            Choose photos to add to the child’s Photos activity. ToddlerBox
+            keeps a viewing copy up to 2,560 pixels across and removes embedded
+            metadata.
+          </p>
+          <label class="picker"
+            >Choose photos
+            <input
+              id="files"
+              type="file"
+              multiple
+              accept="image/jpeg,image/png,image/webp,image/gif,image/heic,image/heif"
+          /></label>
+          <ul id="results" aria-live="polite"></ul>
+          <div id="album" class="cards"></div>
+        </section>
+        <section id="options" hidden>
+          <h2>Activity settings</h2>
+          <form id="preferences">
+            <fieldset>
+              <legend>Reading</legend>
+              <label
+                >Deck
+                <select name="reading-mode">
+                  <option value="words">Words</option>
+                  <option value="letters">Letters</option>
+                </select></label
+              >
+              <label
+                >Letters
+                <select name="letter-case">
+                  <option value="lowercase">Lowercase</option>
+                  <option value="uppercase">Uppercase</option>
+                </select></label
+              >
+              <label
+                >Letter audio
+                <select name="letter-audio">
+                  <option value="sounds">Sounds</option>
+                  <option value="names">Names</option>
+                </select></label
+              >
+              <div id="groups"><strong>Word sets</strong></div>
+              <label
+                >Speech volume
+                <input
+                  name="reading-volume"
+                  type="range"
+                  min="0"
+                  max="1"
+                  step=".05"
+              /></label>
+            </fieldset>
+            <fieldset>
+              <legend>Math</legend>
+              <label
+                >Start with
+                <select name="math-mode">
+                  <option value="numbers">Numbers</option>
+                  <option value="addition">Addition</option>
+                  <option value="subtraction">Subtraction</option>
+                </select></label
+              >
+              <label
+                >Highest number
+                <input name="maximum" type="number" min="0" max="100" required
+              /></label>
+              <label
+                >Weight for numbers 0–20
+                <input name="weight" type="number" min="1" max="100" required
+              /></label>
+              <label
+                >Speech volume
+                <input
+                  name="math-volume"
+                  type="range"
+                  min="0"
+                  max="1"
+                  step=".05"
+              /></label>
+            </fieldset>
+            <fieldset>
+              <legend>Music</legend>
+              <label
+                ><input name="autoplay" type="checkbox" /> Start with autoplay
+                on</label
+              >
+              <label
+                >Volume
+                <input
+                  name="music-volume"
+                  type="range"
+                  min="0"
+                  max="1"
+                  step=".05"
+              /></label>
+              <label
+                >Visual timing adjustment (ms)
+                <input
+                  name="latency"
+                  type="number"
+                  min="-500"
+                  max="500"
+                  required
+              /></label>
+            </fieldset>
+            <fieldset>
+              <legend>Photos</legend>
+              <label
+                ><input name="arrows" type="checkbox" /> Show previous and next
+                arrows</label
+              >
+            </fieldset>
+            <button>Save activity settings</button>
+          </form>
+        </section>
+      </div>
+    </main>
+    <script type="module" src="/parent.js"></script>
+  </body>
+</html>

@@ -1,0 +1,23 @@
+{
+  "name": "toddlerbox-pwa",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "wrangler deploy --dry-run",
+    "deploy": "wrangler deploy --config wrangler.production.jsonc",
+    "smoke": "node scripts/smoke.mjs",
+    "build": "node scripts/build.mjs",
+    "dev": "npm run build && wrangler dev --local --ip 127.0.0.1",
+    "precheck": "npm run build",
+    "predeploy": "npm run build",
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.2",
+    "typescript": "7.0.2",
+    "wrangler": "4.171.0"
+  },
+  "dependencies": {
+    "client-zip": "2.6.0"
+  }
+}

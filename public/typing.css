@@ -1,0 +1,161 @@
+.typing-app {
+  display: grid;
+  grid-template-columns: clamp(13rem, 27%, 18rem) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  gap: clamp(6px, 1.4vw, 16px);
+  height: 100%;
+}
+
+.typing-tools {
+  grid-area: 1 / 1;
+  border-radius: 0.65rem;
+  background: #efeee4;
+  padding: 0.5rem;
+  min-width: 0;
+}
+
+.typing-tools {
+  display: grid;
+  align-content: safe center;
+  gap: 0.5rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.typing-history {
+  display: grid;
+  align-content: start;
+  gap: 0.5rem;
+}
+
+.typing-history button {
+  min-height: 60px;
+  padding: 0.5rem;
+  text-align: left;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.typing-actions,
+.typing-sizes,
+.typing-styles {
+  display: grid;
+  gap: 0.3rem;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+}
+
+.typing-tools button {
+  min-height: 44px;
+  padding: 0 0.12rem;
+}
+.typing-tools button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.typing-caps {
+  font-size: 1.3rem;
+  letter-spacing: 0.08em;
+}
+.typing-caps[aria-pressed="true"] {
+  background: #d8e9f4;
+  color: #203e52;
+  outline-color: #567991;
+}
+.typing-sizes button {
+  min-height: 76px;
+  font-size: min(var(--typing-sample), 6vw);
+  line-height: 1;
+}
+.typing-styles button {
+  font-size: clamp(14px, 1.5vw, 20px);
+}
+
+.typing-recall {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 0.35rem;
+}
+
+.typing-recall-preview {
+  display: block;
+  box-sizing: border-box;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  width: 88%;
+  height: clamp(4rem, 15vh, 9rem);
+  padding: 0.45rem;
+  border: 1px solid #d8ded3;
+  border-radius: 3px;
+  background: #fff;
+  margin: 0.45rem 0;
+  text-align: left;
+  font-size: 0.75em;
+  line-height: 1.2;
+}
+
+.typing-paper {
+  min-height: 0;
+  grid-area: 1 / 2;
+  overflow: auto;
+  overscroll-behavior: contain;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  border: 1px solid #d8ded3;
+  border-radius: 0.65rem;
+  background: #fffdf7;
+  padding: clamp(10px, 2vw, 25px);
+  font-size: 25px;
+  font-weight: 400;
+  line-height: 1.16;
+  caret-color: currentColor;
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+.typing-paper:focus {
+  outline: 1px solid #679b8b;
+}
+.typing-bold {
+  font-weight: 700;
+}
+.typing-italic {
+  font-style: italic;
+}
+.typing-plain {
+  font-style: normal;
+  font-weight: 400;
+}
+
+@media (max-width: 640px) and (orientation: portrait) {
+  .typing-app {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+
+  .typing-tools {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+  }
+
+  .typing-paper {
+    grid-area: 2 / 1;
+  }
+  .typing-history {
+    max-width: min(80%, 18rem);
+  }
+  .typing-sizes button {
+    min-height: 48px;
+  }
+  .typing-caps {
+    min-height: 48px;
+  }
+  .typing-recall-preview {
+    height: 3.5rem;
+  }
+}
+
+.typing-paper span {
+  vertical-align: bottom;
+}
